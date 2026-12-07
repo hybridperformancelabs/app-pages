@@ -110,6 +110,7 @@ button.chip:focus-visible { outline: 3px solid var(--c); outline-offset: 2px; }
 .about { display: grid; gap: 28px; align-items: center; }
 @media (min-width: 700px) { .about { grid-template-columns: 160px 1fr; } }
 .portrait { width: 160px; height: 160px; border-radius: 50%; background: var(--card); display: grid; place-items: center; font-size: 2.6rem; font-weight: 700; color: var(--muted); }
+img.portrait { display: block; object-fit: cover; }
 .faq details { background: var(--card); border-radius: 14px; margin: 10px auto; max-width: 720px; }
 .faq summary { cursor: pointer; padding: 16px 20px; min-height: 44px; font-weight: 600; }
 .faq details p { margin: 0; padding: 0 20px 18px; color: var(--muted); }
