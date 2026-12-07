@@ -30,7 +30,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0; }
 <main>
 <a class="home" href="/">← Hytrion</a>
 <h1>Hytrion – Privacy Policy / Datenschutzerklärung</h1>
-<p>Last updated / Stand: 7 December 2026 (weather hints, iPhone calendar / Wetterhinweise, iPhone-Kalender)</p>
+<p>Last updated / Stand: 7 December 2026 (weather hints, iPhone calendar, installation ID / Wetterhinweise, iPhone-Kalender, Installations-ID)</p>
 <p><a href="#english">English</a> · <a href="#deutsch">Deutsch</a></p>
 <hr>
 <h2 id="english">English</h2>
@@ -81,7 +81,7 @@ Contact: <a href="mailto:contact@felixlaux.com">contact@felixlaux.com</a></p>
 <li><strong>What:</strong> your activities as original FIT files (with heart rate, route, power and other recorded values), and per day only your resting heart rate, sleep duration and overnight heart rate variability (HRV). From Garmin's activity summaries only the name of the recording device (e.g. "Edge 1040"), so the app can show which Garmin device recorded a workout. Garmin may send further values; the relay discards them at once.</li>
 <li><strong>Encrypted for your iPhone only:</strong> the relay encrypts every item the moment it arrives with a key that only your iPhone has (end-to-end encryption; the private key never leaves your iPhone's Keychain). The relay stores only the encrypted form – neither we nor Cloudflare can read it. The data is readable on the relay only for the fraction of a second between arriving and being encrypted.</li>
 <li><strong>How long:</strong> each item is deleted from the relay as soon as your iPhone has fetched it, at the latest after 14 days. If the app hasn't fetched data for more than 10 days, it reminds you to open it.</li>
-<li><strong>What else the relay keeps</strong> while you are connected: your Garmin user ID, the access tokens Garmin issues (encrypted) and a random ID of your app installation – no name, no e-mail address.</li>
+<li><strong>What else the relay keeps</strong> while you are connected: your Garmin user ID, the access tokens Garmin issues (encrypted) and a random ID of your app installation – no name, no e-mail address. The installation ID (with its secret only as a hash and your iPhone's public key) is also used for signing in to Strava; see "How long data is kept".</li>
 <li><strong>Disconnect</strong> at any time in Settings or in Garmin Connect: the relay deletes everything about you and tells Garmin to end the connection. Workouts already imported stay on your iPhone.</li>
 </ul>
 <p>Garmin data is never sold, shared, used for advertising or used to train, evaluate or improve artificial intelligence; no AI system processes it – the app's calculations are fixed sports science formulas on your iPhone. You can access and export your workouts (Settings › Data), delete them in the app, and withdraw your consent by disconnecting Garmin. Garmin's privacy policy applies to your Garmin account; Cloudflare processes the data on our behalf only to run the relay.</p>
@@ -90,7 +90,7 @@ Contact: <a href="mailto:contact@felixlaux.com">contact@felixlaux.com</a></p>
 <p>If you tap "Connect Strava" (Settings › Connections), the app first explains what is uploaded and asks for your consent. You then sign in on Strava's own page and allow Hytrion to upload activities; Hytrion never sees your Strava password.</p>
 <ul>
 <li><strong>What is uploaded:</strong> only workouts you record in Hytrion – time, duration, route, heart rate, power, cadence, laps and, for strength sessions, exercises, sets, repetitions and weights (health data). Workouts from Garmin, Apple Health or files are not uploaded.</li>
-<li><strong>How:</strong> directly from your iPhone to Strava, after saving (you can switch automatic uploads off and upload single workouts by hand). Our relay only exchanges the one-time sign-in code for Strava's access keys, because that needs Hytrion's Strava secret; it passes the keys straight to your iPhone and stores nothing. Strava's answer also contains your Strava profile; the relay discards it at once.</li>
+<li><strong>How:</strong> directly from your iPhone to Strava, after saving (you can switch automatic uploads off and upload single workouts by hand). Our relay only exchanges the one-time sign-in code for Strava's access keys, because that needs Hytrion's Strava secret; it passes the keys straight to your iPhone and stores nothing. Strava's answer also contains your Strava profile; the relay discards it at once. For this the app identifies itself to the relay with the random installation ID (see "How long data is kept").</li>
 <li><strong>On your iPhone:</strong> the access keys (in the iOS Keychain) and, for each uploaded workout, the number of the Strava activity (for the link "View on Strava").</li>
 <li><strong>Hytrion only uploads.</strong> It never reads your Strava activities or profile.</li>
 <li><strong>Disconnect</strong> at any time in Settings or in Strava: the app asks Strava to end the access and deletes the keys and activity numbers on your iPhone. Activities already on Strava stay there; you can delete them in Strava.</li>
@@ -123,7 +123,8 @@ Contact: <a href="mailto:contact@felixlaux.com">contact@felixlaux.com</a></p>
 <ul>
 <li><strong>Everything in the app:</strong> on your iPhone until you delete it or the app</li>
 <li><strong>Garmin data on the relay:</strong> until your iPhone has fetched it, at most 14 days</li>
-<li><strong>Garmin user ID, tokens, installation ID:</strong> until you disconnect Garmin</li>
+<li><strong>Garmin user ID and tokens:</strong> until you disconnect Garmin</li>
+<li><strong>Installation ID</strong> (random, with its secret only as a hash and your iPhone's public key; only if you use Garmin or Strava): as long as Garmin is connected; otherwise deleted 90 days after the app last contacted the relay</li>
 <li><strong>Strava access keys and activity numbers:</strong> on your iPhone until you disconnect Strava (in the app or in Strava)</li>
 <li><strong>Error messages of the relay (Cloudflare):</strong> a few days</li>
 <li><strong>E-mails to us:</strong> until your request is settled, at most 2 years</li>
@@ -195,7 +196,7 @@ Kontakt: <a href="mailto:contact@felixlaux.com">contact@felixlaux.com</a></p>
 <li><strong>Was:</strong> deine Aktivitäten als originale FIT-Dateien (mit Puls, Route, Leistung und weiteren aufgezeichneten Werten) und pro Tag nur dein Ruhepuls, deine Schlafdauer und deine nächtliche Herzfrequenzvariabilität (HRV). Aus Garmins Aktivitäts-Zusammenfassungen nur den Namen des aufzeichnenden Geräts (z. B. „Edge 1040“), damit die App zeigen kann, mit welchem Garmin-Gerät ein Training aufgezeichnet wurde. Weitere Werte, die Garmin schickt, verwirft der Server sofort.</li>
 <li><strong>Nur für dein iPhone verschlüsselt:</strong> Der Server verschlüsselt jeden Eintrag im Moment des Eingangs mit einem Schlüssel, den nur dein iPhone hat (Ende-zu-Ende-Verschlüsselung; der private Schlüssel verlässt den Schlüsselbund deines iPhones nie). Gespeichert wird nur die verschlüsselte Form – weder wir noch Cloudflare können sie lesen. Lesbar sind die Daten auf dem Server nur für den Bruchteil einer Sekunde zwischen Eingang und Verschlüsselung.</li>
 <li><strong>Wie lange:</strong> Jeder Eintrag wird gelöscht, sobald dein iPhone ihn abgeholt hat, spätestens nach 14 Tagen. Hat die App länger als 10 Tage nichts abgeholt, erinnert sie dich, sie zu öffnen.</li>
-<li><strong>Was der Server sonst speichert,</strong> solange du verbunden bist: deine Garmin-Benutzer-ID, die Zugangsschlüssel von Garmin (verschlüsselt) und eine zufällige ID deiner App-Installation – keinen Namen, keine E-Mail-Adresse.</li>
+<li><strong>Was der Server sonst speichert,</strong> solange du verbunden bist: deine Garmin-Benutzer-ID, die Zugangsschlüssel von Garmin (verschlüsselt) und eine zufällige ID deiner App-Installation – keinen Namen, keine E-Mail-Adresse. Die Installations-ID (mit dem Geheimnis nur als Hash und dem öffentlichen Schlüssel deines iPhones) dient auch für die Anmeldung bei Strava; siehe „Wie lange Daten aufbewahrt werden“.</li>
 <li><strong>Trennen</strong> kannst du jederzeit in den Einstellungen oder in Garmin Connect: Der Server löscht alles über dich und beendet die Verbindung bei Garmin. Bereits importierte Trainings bleiben auf deinem iPhone.</li>
 </ul>
 <p>Garmin-Daten werden nie verkauft, weitergegeben, für Werbung verwendet oder zum Trainieren, Bewerten oder Verbessern künstlicher Intelligenz genutzt; kein KI-System verarbeitet sie – die App rechnet mit festen sportwissenschaftlichen Formeln auf deinem iPhone. Deine Trainings kannst du einsehen und exportieren (Einstellungen › Daten), in der App löschen und deine Einwilligung widerrufen, indem du Garmin trennst. Für dein Garmin-Konto gilt die Datenschutzerklärung von Garmin; Cloudflare bearbeitet die Daten nur in unserem Auftrag, um den Server zu betreiben.</p>
@@ -204,7 +205,7 @@ Kontakt: <a href="mailto:contact@felixlaux.com">contact@felixlaux.com</a></p>
 <p>Tippst du auf „Strava verbinden“ (Einstellungen › Verbindungen), erklärt die App zuerst, was hochgeladen wird, und bittet um deine Einwilligung. Danach meldest du dich auf der Seite von Strava an und erlaubst Hytrion, Aktivitäten hochzuladen; Hytrion sieht dein Strava-Passwort nie.</p>
 <ul>
 <li><strong>Was hochgeladen wird:</strong> nur Trainings, die du in Hytrion aufzeichnest – Zeit, Dauer, Strecke, Puls, Leistung, Trittfrequenz, Runden und bei Krafteinheiten Übungen, Sätze, Wiederholungen und Gewichte (Gesundheitsdaten). Trainings von Garmin, Apple Health oder aus Dateien werden nicht hochgeladen.</li>
-<li><strong>Wie:</strong> direkt von deinem iPhone zu Strava, nach dem Speichern (das automatische Hochladen kannst du ausschalten und einzelne Trainings von Hand hochladen). Unser Server tauscht nur den einmaligen Anmeldecode gegen die Zugangsschlüssel von Strava, weil dafür das Strava-Geheimnis von Hytrion nötig ist; er gibt die Schlüssel direkt an dein iPhone weiter und speichert nichts. Die Antwort von Strava enthält auch dein Strava-Profil; der Server verwirft es sofort.</li>
+<li><strong>Wie:</strong> direkt von deinem iPhone zu Strava, nach dem Speichern (das automatische Hochladen kannst du ausschalten und einzelne Trainings von Hand hochladen). Unser Server tauscht nur den einmaligen Anmeldecode gegen die Zugangsschlüssel von Strava, weil dafür das Strava-Geheimnis von Hytrion nötig ist; er gibt die Schlüssel direkt an dein iPhone weiter und speichert nichts. Die Antwort von Strava enthält auch dein Strava-Profil; der Server verwirft es sofort. Dafür weist sich die App beim Server mit der zufälligen Installations-ID aus (siehe „Wie lange Daten aufbewahrt werden“).</li>
 <li><strong>Auf deinem iPhone:</strong> die Zugangsschlüssel (im iOS-Schlüsselbund) und für jedes hochgeladene Training die Nummer der Strava-Aktivität (für den Link „Auf Strava ansehen“).</li>
 <li><strong>Hytrion lädt nur hoch.</strong> Die App liest nie deine Strava-Aktivitäten oder dein Profil.</li>
 <li><strong>Trennen</strong> kannst du jederzeit in den Einstellungen oder in Strava: Die App bittet Strava, den Zugang zu beenden, und löscht die Schlüssel und Aktivitätsnummern auf deinem iPhone. Aktivitäten, die schon auf Strava sind, bleiben dort; du kannst sie in Strava löschen.</li>
@@ -237,7 +238,8 @@ Kontakt: <a href="mailto:contact@felixlaux.com">contact@felixlaux.com</a></p>
 <ul>
 <li><strong>Alles in der App:</strong> Auf deinem iPhone, bis du es oder die App löschst</li>
 <li><strong>Garmin-Daten auf dem Server:</strong> Bis dein iPhone sie abgeholt hat, höchstens 14 Tage</li>
-<li><strong>Garmin-Benutzer-ID, Zugangsschlüssel, Installations-ID:</strong> Bis du Garmin trennst</li>
+<li><strong>Garmin-Benutzer-ID und Zugangsschlüssel:</strong> Bis du Garmin trennst</li>
+<li><strong>Installations-ID</strong> (zufällig, mit dem Geheimnis nur als Hash und dem öffentlichen Schlüssel deines iPhones; nur wenn du Garmin oder Strava nutzt): solange Garmin verbunden ist; sonst gelöscht 90 Tage nachdem die App zuletzt mit dem Server Kontakt hatte</li>
 <li><strong>Strava-Zugangsschlüssel und Aktivitätsnummern:</strong> Auf deinem iPhone, bis du Strava trennst (in der App oder in Strava)</li>
 <li><strong>Fehlermeldungen des Servers (Cloudflare):</strong> Wenige Tage</li>
 <li><strong>E-Mails an uns:</strong> Bis deine Anfrage erledigt ist, höchstens 2 Jahre</li>
