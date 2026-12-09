@@ -1,0 +1,5 @@
+# All pages may be indexed.
+User-agent: *
+Allow: /
+
+Sitemap: https://hytrion.app/sitemap.xml

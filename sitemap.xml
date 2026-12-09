@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- List of all public pages for search engines. Add new pages here. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://hytrion.app/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hytrion.app/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hytrion.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hytrion.app/"/>
+  </url>
+  <url>
+    <loc>https://hytrion.app/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hytrion.app/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hytrion.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hytrion.app/"/>
+  </url>
+  <url>
+    <loc>https://hytrion.app/science/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hytrion.app/science/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hytrion.app/de/wissenschaft/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hytrion.app/science/"/>
+  </url>
+  <url>
+    <loc>https://hytrion.app/de/wissenschaft/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hytrion.app/science/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hytrion.app/de/wissenschaft/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hytrion.app/science/"/>
+  </url>
+  <url>
+    <loc>https://hytrion.app/hyrox/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hytrion.app/hyrox/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hytrion.app/de/hyrox/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hytrion.app/hyrox/"/>
+  </url>
+  <url>
+    <loc>https://hytrion.app/de/hyrox/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hytrion.app/hyrox/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hytrion.app/de/hyrox/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hytrion.app/hyrox/"/>
+  </url>
+  <url><loc>https://hytrion.app/press/</loc></url>
+  <url><loc>https://hytrion.app/support/</loc></url>
+  <url><loc>https://hytrion.app/privacy/</loc></url>
+  <url><loc>https://hytrion.app/imprint/</loc></url>
+</urlset>

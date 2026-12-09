@@ -1,9 +1,23 @@
 /* =====================================================================
-   SET YOUR APP STORE LINK HERE.
-   Empty "" → buttons show "Coming soon" / "Bald verfügbar" and are disabled.
-   Example: "https://apps.apple.com/app/id1234567890"
+   LAUNCH SETTINGS – the only place to change on launch day
+   (see docs/marketing-checklist.md in the app repository).
+   LAUNCHED false → buttons show "Coming soon" / "Bald verfügbar" and are disabled.
+   LAUNCHED true  → buttons open the App Store page with campaign parameters:
+     pt = provider token (App Store Connect › Analytics › Acquisition › Campaigns),
+     ct = campaign name, set per button with data-ct (e.g. "website-hero").
+   App Store Connect then shows which button brings downloads – no web tracking.
    ===================================================================== */
-const APP_STORE_URL = "";
+const LAUNCHED = false;
+const APP_STORE_ID = "6838789499";
+const PROVIDER_TOKEN = ""; // e.g. "123456789" – leave empty if unknown
+
+function storeURL(campaign) {
+  const params = new URLSearchParams();
+  if (PROVIDER_TOKEN) params.set("pt", PROVIDER_TOKEN);
+  if (PROVIDER_TOKEN && campaign) params.set("ct", campaign);
+  params.set("mt", "8"); // 8 = iOS apps
+  return "https://apps.apple.com/app/id" + APP_STORE_ID + "?" + params.toString();
+}
 
 /* All visible texts live in index.html (EN) and de/index.html (DE).
    This file only holds the few behaviours below. */
@@ -34,12 +48,12 @@ if (LANG === "en" && !load("hytrion-lang") && !load("hytrion-redirected") &&
 function setupStore() {
   document.querySelectorAll("[data-store]").forEach(a => {
     const text = a.querySelector(".store-text");
-    if (!APP_STORE_URL) {
+    if (!LAUNCHED) {
       a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.setAttribute("role", "link");
       if (text) text.textContent = UI.soon;
       return;
     }
-    a.href = APP_STORE_URL;
+    a.href = storeURL(a.dataset.ct);
     const img = new Image();
     img.className = "badge-img"; img.alt = text ? text.textContent : "App Store"; img.height = 40;
     img.onload = () => { a.textContent = ""; a.appendChild(img); a.classList.add("has-badge"); };
