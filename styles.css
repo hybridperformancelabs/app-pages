@@ -193,9 +193,6 @@ img.portrait { display: block; object-fit: cover; }
 
 /* Trust line under the hero, example rules in the science section */
 .trust { margin: 6px 0 0; color: var(--muted); font-size: .85rem; }
-.sci-rules { list-style: none; padding: 0; margin: 18px auto; display: grid; gap: 8px; max-width: 34rem; }
-.sci-rules li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-weight: 600; }
-.sci-author { font-weight: 600; }
 
 /* Text pages (science): readable line length, table of rules */
 .doc { max-width: 820px; padding-top: 24px; padding-bottom: 56px; }
@@ -240,8 +237,6 @@ img.portrait { display: block; object-fit: cover; }
 .duo-col .priv-points { justify-content: flex-start; font-size: 1.05rem; margin: 20px 0; }
 .duo-col .fineprint { margin: 0; max-width: none; }
 .duo-col .evidence { justify-content: flex-start; margin: 0 0 14px; }
-.duo-col .sci-rules { margin: 16px 0; max-width: none; }
-.duo-col .sci-rules li { background: var(--bg); }
 @media (min-width: 860px) {
   .duo { grid-template-columns: 1fr 1fr; gap: 56px; }
   .duo-col { padding: 72px 0; }
