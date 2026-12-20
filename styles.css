@@ -105,7 +105,7 @@ button.chip:focus-visible { outline: 3px solid var(--c); outline-offset: 2px; }
 .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); font-weight: 600; }
 .about { display: grid; gap: 28px; align-items: center; }
 @media (min-width: 700px) { .about { grid-template-columns: 160px 1fr; } }
-.portrait { width: 160px; height: 160px; border-radius: 50%; background: var(--card); display: grid; place-items: center; font-size: 2.6rem; font-weight: 700; color: var(--muted); }
+.portrait { width: 160px; height: 200px; border-radius: 20px; background: var(--card); display: grid; place-items: center; font-size: 2.6rem; font-weight: 700; color: var(--muted); }
 img.portrait { display: block; object-fit: cover; }
 .faq details { background: var(--card); border-radius: 14px; margin: 10px auto; max-width: 720px; }
 .faq summary { cursor: pointer; padding: 16px 20px; min-height: 44px; font-weight: 600; }
@@ -217,7 +217,7 @@ img.portrait { display: block; object-fit: cover; }
 .stations span { color: var(--accent); font-weight: 800; margin-right: 6px; }
 /* Press page */
 .press-founder { display: flex; gap: 18px; align-items: flex-start; }
-.press-founder img { border-radius: 50%; flex: 0 0 auto; width: 120px; height: 120px; }
+.press-founder img { border-radius: 16px; flex: 0 0 auto; width: 120px; height: 150px; object-fit: cover; }
 .press-files { list-style: none; padding: 0; display: grid; gap: 6px; }
 .press-shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; margin: 16px 0 8px; }
 .press-shots img { border-radius: 14px; border: 1px solid var(--line); display: block; }
