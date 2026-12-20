@@ -114,6 +114,8 @@ img.portrait { display: block; object-fit: cover; }
 .footer { border-top: 1px solid var(--line); padding: 36px 0; color: var(--muted); }
 .footer nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
 .footer nav a { min-height: 44px; display: inline-flex; align-items: center; color: var(--text); }
+.footer nav .ico { width: 18px; height: 18px; margin-right: 7px; flex: none; }
+.about .follow { margin: 0 0 6px; }
 
 /* ===== Scroll-in animation (off for reduced motion) ===== */
 .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
